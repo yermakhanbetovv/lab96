@@ -1,0 +1,2 @@
+import { useEffect, useState } from 'react'; import { getMyCocktails } from '../api/cocktails'; import { Cocktail } from '../types/models'; import CocktailCard from '../components/CocktailCard';
+export default function MyCocktailsPage(){ const [items,setItems]=useState<Cocktail[]>([]); const [loading,setLoading]=useState(true); useEffect(()=>{getMyCocktails().then(setItems).finally(()=>setLoading(false));},[]); if(loading) return <p className='state'>Loading...</p>; return <div className='grid'>{items.map(c=><CocktailCard key={c.id} cocktail={c}/>)} </div>;}

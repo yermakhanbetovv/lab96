@@ -1,0 +1,3 @@
+import { useEffect, useState } from 'react'; import { deleteCocktail, getAdminCocktails, publishCocktail } from '../api/cocktails'; import { Cocktail } from '../types/models';
+export default function AdminPage(){ const [items,setItems]=useState<Cocktail[]>([]); const load=()=>getAdminCocktails().then(setItems); useEffect(()=>{load();},[]);
+return <div><h2>Admin</h2>{items.map(c=><div key={c.id} className='admin-row'><span>{c.title} ({c.published?'published':'draft'})</span><button disabled={c.published} onClick={async()=>{await publishCocktail(c.id);load();}}>Publish</button><button onClick={async()=>{await deleteCocktail(c.id);load();}}>Delete</button></div>)}</div>; }
