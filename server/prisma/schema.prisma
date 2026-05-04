@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  username    String   @unique
+  displayName String
+  email       String   @unique
+  avatar      String?
+  password    String
+  role        Role     @default(user)
+  token       String?
+
+  cocktails   Cocktail[]
+  ratings     Rating[]
+}
+
+model Cocktail {
+  id          Int      @id @default(autoincrement())
+  title       String
+  image       String?
+  recipe      String
+  published   Boolean  @default(false)
+
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+
+  ingredients Ingredient[]
+  ratings     Rating[]
+
+  createdAt   DateTime @default(now())
+}
+
+model Ingredient {
+  id          Int      @id @default(autoincrement())
+  name        String
+  amount      String
+
+  cocktailId  Int
+  cocktail    Cocktail @relation(fields: [cocktailId], references: [id], onDelete: Cascade)
+}
+
+model Rating {
+  id          Int      @id @default(autoincrement())
+  value       Int
+
+  userId      Int
+  cocktailId  Int
+
+  user        User     @relation(fields: [userId], references: [id])
+  cocktail    Cocktail @relation(fields: [cocktailId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cocktailId])
+}
