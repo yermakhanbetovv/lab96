@@ -1,0 +1,25 @@
+:root { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; }
+.topbar { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #d9d9d9; padding: 12px 20px; }
+.logo { font-weight: 700; }
+.nav-links { display:flex; gap:8px; }
+button, input, textarea { font: inherit; border:1px solid #c8c8c8; background:#fff; padding:8px 10px; }
+button.active { border-color:#111; }
+.profile-block { display:flex; align-items:center; gap:10px; }
+.profile-block img { width: 28px; height: 28px; border-radius:50%; }
+.content { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:12px; }
+.card { border:1px solid #d9d9d9; padding:16px; background:#fff; }
+.card-image, .detail-image { width:100%; height:180px; object-fit:cover; border:1px solid #e3e3e3; }
+label { display:block; margin-bottom:12px; }
+label input, label textarea { width:100%; margin-top:6px; }
+.ingredients-block { border-top:1px solid #ececec; margin-top:8px; padding-top:12px; }
+.row-between { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.ingredient-row { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:8px; }
+.icon-btn { width:40px; }
+.notice { border:1px solid #d9d9d9; padding:16px; }
+.rating-block { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.star { font-size:20px; line-height:1; padding:4px 8px; }
+.star.active { border-color:#111; }
+.admin-row { display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid #efefef; }
